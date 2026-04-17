@@ -1,0 +1,19 @@
+<h2 class="page-title">💕 Párosításaid</h2>
+<div *ngIf="matches.length === 0" class="empty">
+  <p>Még nincs párosításod. Lapozz tovább! 🧟</p>
+</div>
+<div class="match-grid">
+  <div *ngFor="let m of matches" class="match-card" (click)="goToChat(m.match_id)">
+    <img *ngIf="m.profile?.avatar" class="match-avatar-img" [src]="'http://10.1.47.9:8000/storage/' + m.profile.avatar" [alt]="m.profile?.name">
+    <div *ngIf="!m.profile?.avatar" class="match-avatar">{{ m.profile?.name?.charAt(0)?.toUpperCase() }}</div>
+    <div class="match-info">
+      <h3>{{ m.profile?.name }}</h3>
+      <span class="badge" [class.zombie]="m.profile?.type==='zombie'"
+            [class.survivor]="m.profile?.type==='survivor'">
+        {{ m.profile?.type | zombieStatus }}
+      </span>
+      <span class="status-badge">{{ m.profile?.status | zombieStatus }}</span>
+    </div>
+    <button *ngIf="canEat(m)" class="eat-btn" (click)="eat($event, m)">🍖 Megevés</button>
+  </div>
+</div>

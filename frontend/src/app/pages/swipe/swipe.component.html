@@ -1,0 +1,35 @@
+<div class="swipe-container">
+  <div *ngIf="profiles.length === 0 && loaded" class="empty">
+    <h2>🧟 Nincs több profil</h2>
+    <p>Nézz vissza később, hátha lesz friss hús...</p>
+    <button class="btn-refresh" (click)="refresh()">🔄 Újratöltés</button>
+  </div>
+
+  <div *ngIf="profiles.length > 0" class="swipe-card"
+       [class.swipe-left]="swipeDirection === 'dislike'"
+       [class.swipe-right]="swipeDirection === 'like'">
+    <img *ngIf="currentProfile().avatar" class="avatar-img" [src]="'http://10.1.47.9:8000/storage/' + currentProfile().avatar" [alt]="currentProfile().name">
+    <div *ngIf="!currentProfile().avatar" class="avatar">{{ currentProfile().name?.charAt(0)?.toUpperCase() }}</div>
+    <h2>{{ currentProfile().name }}</h2>
+    <span class="badge" [class.zombie]="currentProfile().type==='zombie'"
+          [class.survivor]="currentProfile().type==='survivor'">
+      {{ currentProfile().type | zombieStatus }}
+    </span>
+    <p class="bio">{{ currentProfile().bio || 'Még nincs bemutatkozás...' }}</p>
+    <div class="details">
+      <span *ngIf="currentProfile().age">🎂 {{ currentProfile().age }}</span>
+      <span *ngIf="currentProfile().location">📍 {{ currentProfile().location }}</span>
+      <span>{{ currentProfile().status | zombieStatus }}</span>
+    </div>
+    <div class="actions">
+      <button class="btn-dislike" (click)="swipe('dislike')">👎 Nem</button>
+      <button class="btn-like" (click)="swipe('like')">👍 Tetszik</button>
+    </div>
+  </div>
+
+  <div *ngIf="matchAlert" class="match-alert" (click)="matchAlert=false">
+    <h1>🎉 EGYEZÉS! 🧟</h1>
+    <p>Te és {{ lastMatchName }} kölcsönösen kedvelitek egymást!</p>
+    <small>(kattints az elrejtéshez)</small>
+  </div>
+</div>

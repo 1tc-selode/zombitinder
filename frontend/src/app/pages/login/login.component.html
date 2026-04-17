@@ -1,0 +1,13 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <h1>🧟 ZombiTinder</h1>
+    <h2>Bejelentkezés</h2>
+    <div class="error" *ngIf="error">{{ error }}</div>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <input formControlName="email" type="email" placeholder="E-mail" />
+      <input formControlName="password" type="password" placeholder="Jelszó" />
+      <button type="submit" [disabled]="form.invalid">Bejelentkezés</button>
+    </form>
+    <p>Nincs még fiókod? <a routerLink="/register">Regisztráció</a></p>
+  </div>
+</div>

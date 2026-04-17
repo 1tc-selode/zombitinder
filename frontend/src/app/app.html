@@ -1,0 +1,12 @@
+<nav class="navbar" *ngIf="auth.isLoggedIn$ | async">
+  <a routerLink="/swipe" class="nav-brand">🧟 ZombiTinder</a>
+  <div class="nav-links">
+    <a routerLink="/swipe">Lapozás</a>
+    <a routerLink="/matches">Párosítások</a>
+    <a routerLink="/profile">Profil</a>
+    <button (click)="logout()">Kijelentkezés</button>
+  </div>
+</nav>
+<main>
+  <router-outlet></router-outlet>
+</main>

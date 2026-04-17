@@ -1,0 +1,17 @@
+<div class="chat-container">
+  <div class="messages" #msgContainer>
+    <div *ngFor="let msg of messages" class="message"
+         [class.sent]="msg.sender_id === myId" [class.received]="msg.sender_id !== myId">
+      <div class="msg-sender">{{ msg.sender?.profile?.name || 'Unknown' }}</div>
+      <div class="msg-body">{{ msg.body }}</div>
+      <div class="msg-time">{{ msg.created_at | date:'short' }}</div>
+    </div>
+    <div *ngIf="messages.length === 0" class="empty">
+      <p>Még nincsenek üzenetek. Köszönj! 🧟</p>
+    </div>
+  </div>
+  <form class="chat-input" (ngSubmit)="send()">
+    <input [(ngModel)]="newMessage" name="msg" placeholder="Írj üzenetet..." autocomplete="off" />
+    <button type="submit" [disabled]="!newMessage.trim()">Küldés</button>
+  </form>
+</div>

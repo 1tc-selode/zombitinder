@@ -1,0 +1,33 @@
+<div class="profile-page">
+  <div class="profile-card">
+    <h2>🧟 Profilom</h2>
+    <div class="success" *ngIf="success">Profil frissítve!</div>
+    <div class="error" *ngIf="error">{{ error }}</div>
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <label>Név</label>
+      <input formControlName="name" placeholder="Neved" />
+      <label>Típus</label>
+      <select formControlName="type">
+        <option value="zombie">🧟 Zombi</option>
+        <option value="survivor">🏃 Túlélő</option>
+      </select>
+      <label>Bemutatkozás</label>
+      <textarea formControlName="bio" placeholder="Mesélj magadról..."></textarea>
+      <label>Kor</label>
+      <input formControlName="age" type="number" placeholder="Kor" />
+      <label>Helyszín</label>
+      <input formControlName="location" placeholder="Helyszín" />
+      <label class="file-label">
+        📷 Profilkép módosítása
+        <input type="file" accept="image/*" (change)="onAvatarSelected($event)" />
+      </label>
+      <div *ngIf="avatarPreview || profile?.avatar" class="avatar-preview">
+        <img [src]="avatarPreview ? avatarPreview : 'http://10.1.47.9:8000/storage/' + profile.avatar" alt="Profilkép" />
+      </div>
+      <div class="status-display" *ngIf="profile">
+        Státusz: {{ profile.status | zombieStatus }}
+      </div>
+      <button type="submit" [disabled]="form.invalid">Mentés</button>
+    </form>
+  </div>
+</div>

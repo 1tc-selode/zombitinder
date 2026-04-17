@@ -1,0 +1,118 @@
+.auth-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+}
+
+.auth-card {
+  background: #16213e;
+  padding: 40px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+h1 {
+  color: #e94560;
+  margin-bottom: 4px;
+}
+
+h2 {
+  color: #eee;
+  margin-bottom: 20px;
+}
+
+.profile-setup-title {
+  color: #eee;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1px solid #333;
+  border-radius: 8px;
+  background: #0f3460;
+  color: #eee;
+  box-sizing: border-box;
+  font-size: 1rem;
+}
+
+textarea {
+  min-height: 60px;
+  resize: vertical;
+}
+
+select {
+  appearance: auto;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background: #e94560;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+.error {
+  background: #e94560;
+  color: white;
+  padding: 8px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+a {
+  color: #e94560;
+}
+
+p {
+  color: #aaa;
+  margin-top: 16px;
+}
+
+.file-label {
+  display: block;
+  padding: 12px;
+  border: 2px dashed #e94560;
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+  color: #e94560;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.file-label input[type="file"] {
+  display: none;
+}
+
+.file-label:hover {
+  background: rgba(233, 69, 96, 0.1);
+}
+
+.avatar-preview {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.avatar-preview img {
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 2px solid #e94560;
+}

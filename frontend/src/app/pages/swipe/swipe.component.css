@@ -1,0 +1,191 @@
+.swipe-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+  position: relative;
+}
+
+.swipe-card {
+  background: #16213e;
+  border-radius: 20px;
+  overflow: hidden;
+  text-align: center;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.swipe-card.swipe-left {
+  transform: translateX(-150%) rotate(-20deg);
+  opacity: 0;
+}
+
+.swipe-card.swipe-right {
+  transform: translateX(150%) rotate(20deg);
+  opacity: 0;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  display: block;
+}
+
+.avatar {
+  width: 100%;
+  height: 200px;
+  border-radius: 0;
+  background: #e94560;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  margin: 0;
+  font-weight: bold;
+}
+
+h2 {
+  color: #eee;
+  margin: 0 0 8px;
+  padding: 16px 20px 0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.badge.zombie {
+  background: #6c3483;
+  color: white;
+}
+
+.badge.survivor {
+  background: #27ae60;
+  color: white;
+}
+
+.bio {
+  color: #aaa;
+  margin: 16px 0;
+}
+
+.details {
+  color: #888;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  padding: 0 20px 20px;
+}
+
+.btn-like,
+.btn-dislike {
+  padding: 14px 32px;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  min-width: 120px;
+}
+
+.btn-like {
+  background: #27ae60;
+  color: white;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-like:hover {
+  transform: scale(1.1) translateX(6px);
+  box-shadow: 0 0 20px rgba(39, 174, 96, 0.5);
+}
+
+.btn-dislike {
+  background: #e74c3c;
+  color: white;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-dislike:hover {
+  transform: scale(1.1) translateX(-6px);
+  box-shadow: 0 0 20px rgba(231, 76, 60, 0.5);
+}
+
+.empty {
+  text-align: center;
+  color: #aaa;
+}
+
+.empty h2 {
+  color: #e94560;
+}
+
+.btn-refresh {
+  margin-top: 20px;
+  padding: 12px 28px;
+  border: 2px solid #e94560;
+  background: transparent;
+  color: #e94560;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.btn-refresh:hover {
+  background: #e94560;
+  color: white;
+}
+
+.match-alert {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(233, 69, 96, 0.95);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  cursor: pointer;
+  z-index: 100;
+}
+
+.match-alert h1 {
+  font-size: 2.5rem;
+}
+
+.match-alert p {
+  font-size: 1.2rem;
+}
+
+@media (max-width: 600px) {
+  .swipe-card {
+    padding: 24px 16px;
+  }
+
+  .btn-like,
+  .btn-dislike {
+    padding: 16px 24px;
+    font-size: 1.2rem;
+    flex: 1;
+  }
+}

@@ -1,0 +1,36 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <h1>🧟 ZombiTinder</h1>
+    <h2>Regisztráció</h2>
+    <div class="error" *ngIf="error">{{ error }}</div>
+
+    <form *ngIf="step===1" [formGroup]="regForm" (ngSubmit)="registerStep()">
+      <input formControlName="name" placeholder="Név" />
+      <input formControlName="email" type="email" placeholder="E-mail" />
+      <input formControlName="password" type="password" placeholder="Jelszó" />
+      <input formControlName="password_confirmation" type="password" placeholder="Jelszó megerősítése" />
+      <button type="submit" [disabled]="regForm.invalid">Tovább →</button>
+    </form>
+
+    <form *ngIf="step===2" [formGroup]="profileForm" (ngSubmit)="createProfile()">
+      <h3 class="profile-setup-title">Profil beállítása</h3>
+      <select formControlName="type">
+        <option value="zombie">🧟 Zombi</option>
+        <option value="survivor">🏃 Túlélő</option>
+      </select>
+      <textarea formControlName="bio" placeholder="Bemutatkozás... (pl. 'Imádom az agyakat')"></textarea>
+      <input formControlName="age" type="number" placeholder="Kor" />
+      <input formControlName="location" placeholder="Helyszín" />
+      <label class="file-label">
+        📷 Profilkép
+        <input type="file" accept="image/*" (change)="onAvatarSelected($event)" />
+      </label>
+      <div *ngIf="avatarPreview" class="avatar-preview">
+        <img [src]="avatarPreview" alt="Előnézet" />
+      </div>
+      <button type="submit" [disabled]="profileForm.invalid">Kezdjük a lapozást! 🧟</button>
+    </form>
+
+    <p *ngIf="step===1">Már van fiókod? <a routerLink="/login">Bejelentkezés</a></p>
+  </div>
+</div>
